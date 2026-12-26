@@ -1,0 +1,301 @@
+.month {
+    width: 1170px;
+    height: 550px;
+    margin: 80px auto;
+    background:var(--bg-color);
+    color: var(--text-color);
+    transition: 0.3s;
+}
+
+.month-1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+
+    button {
+        width: 20px;
+        height: 40px;
+        background: #DB4444;
+        border: none;
+    }
+
+    p {
+        color: #DB4444;
+        font-size: 16px;
+        font-weight: 600;
+    }
+}
+
+.month-2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+
+
+    h3 {
+        font-size: 45px;
+        color: var(--text-color);
+        font-weight: 500;
+        transition: 0.6s;
+    }
+
+    button {
+        width: 159px;
+        height: 56px;
+        border: none;
+        background: #DB4444;
+        border-radius: 4px;
+        font-size: 16px;
+        font-weight: 400;
+        padding: 20px 0;
+        color: #fff;
+        transition: 0.60s;
+
+        &:hover {
+            opacity: 70%;
+        }
+    }
+}
+
+.month-3 {
+    width: 1170px;
+    height: 350px;
+    display: flex;
+    gap: 30px;
+    margin-bottom: 70px;
+
+    .month-3-1 {
+        width: 270px;
+        height: 350px;
+
+        p {
+            color: var(--text-color);
+            font-size: 16px;
+            font-weight: 400;
+            margin: 5px 0px;
+            margin-top: 10px;
+        }
+
+        .psan {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            
+            span {
+                color: #DB4444;
+                font-size: 16px;
+                font-weight: 300;
+            }
+
+            p {
+                color: gray;
+                font-size: 16px;
+                font-weight: 300;
+                text-decoration: line-through;
+                margin-bottom: 10px;
+            }
+           
+        }
+
+        .ip {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+
+            p {
+                color: gray;
+                margin-bottom: 10px;
+            }
+        }
+
+        .month-3-1-grey {
+            width: 270px;
+            height: 250px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            background: var(--card-color);
+            
+
+            img {
+                object-fit: cover;
+                margin-left: 40px;
+                margin-top: 30px;
+                transition: 0.3s;
+
+                &:hover {
+                    transform: scale(1.1);
+                }
+            }
+
+            h4 {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+               color: var(--text-color);
+                text-align: center;
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                position: absolute;
+                margin-top: -190px;
+                margin-left: 230px;
+            }
+
+                h3 {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--text-color);
+                text-align: center;
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                position: absolute;
+                margin-top: -145px;
+                margin-left: 230px;
+            }
+        }
+    }
+}
+
+
+
+@media (max-width: 992px) {
+    .month {
+        width: 95%;
+        height: auto;
+        margin: 50px auto;
+    }
+
+    .month-2 {
+        h3 {
+            font-size: 32px;
+        }
+
+        button {
+            width: 130px;
+            height: 45px;
+            padding: 10px;
+        }
+    }
+
+    .month-3 {
+        width: 100%;
+        height: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+
+        .month-3-1 {
+            width: 100%;
+            height: auto;
+
+            .month-3-1-grey {
+                width: 100%;
+                height: 220px;
+                position: relative;
+
+                img {
+                    width: 75%;
+                    height: 160px;
+                    object-fit: contain;
+                    display: block;
+                    margin: 30px auto 0;
+                }
+
+                h4,
+                h3 {
+                    margin: 0;
+                    top: 10px;
+                    right: 10px;
+                    left: auto;
+                }
+
+                h3 {
+                    top: 55px;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .month-1 {
+        margin-bottom: 20px;
+
+        p {
+            font-size: 14px;
+        }
+    }
+
+    .month-2 {
+        margin-bottom: 30px;
+
+        h3 {
+            font-size: 21px;
+        }
+
+        button {
+            width: 90px;
+            height: 38px;
+            font-size: 12px;
+            padding: 5px;
+        }
+    }
+
+    .month-3 {
+        gap: 15px;
+
+        .month-3-1 {
+            .month-3-1-grey {
+                height: 150px;
+
+                img {
+                    width: 85%;
+                    height: 110px;
+                    margin-top: 20px;
+                }
+
+                h4,
+                h3 {
+                    width: 27px;
+                    height: 27px;
+                    font-size: 13px;
+                    right: 5px;
+                }
+
+                h3 {
+                    top: 40px;
+                }
+            }
+
+            p {
+                font-size: 13px;
+            }
+
+            .psan {
+                gap: 5px;
+
+                span,
+                p {
+                    font-size: 13px;
+                }
+            }
+
+            .ip {
+                gap: 3px;
+
+                i {
+                    font-size: 11px;
+                }
+
+                p {
+                    font-size: 11px;
+                }
+            }
+        }
+    }
+}

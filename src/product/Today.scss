@@ -1,0 +1,340 @@
+.today {
+    width: 1170px;
+    height: 680px;
+    margin: 0 auto;
+    margin-top: 100px;
+    border-bottom: 2px solid var(--border-color) ;
+    background:var(--bg-color);
+    color: var(--text-color);
+    transition: 0.3s;
+}
+
+.today-1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 50px;
+
+    button {
+        width: 20px;
+        height: 40px;
+        background: #DB4444;
+        border: none;
+    }
+
+    p {
+        color: #DB4444;
+        font-size: 16px;
+        font-weight: 600;
+        transition: 0.60s;
+
+    }
+}
+
+.today-2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+
+    h3 {
+        font-size: 36px;
+        font-weight: 500;
+        transition: 0.3s;
+
+    }
+
+    p {
+        font-size: 32px;
+        color: #db4444;
+        font-weight: 600;
+        margin-right: 460px;
+        transition: 0.3s;
+    }
+
+    div {
+        display: flex;
+        gap: 10px;
+        button {
+            width: 45px;
+            height: 45px;
+            background: #F5F5F5;
+            border: none;
+            border-radius: 50%;
+        }
+        button:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+}
+    }
+}
+
+.today-3 {
+    width: 1170px;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 70px;
+
+    .today-3-1 {
+        width: 270px;
+        height: 350px;
+        background: var(--bg-color);
+
+        p {
+            color: var(--text-color);
+            font-size: 11px;
+            font-weight: 500;
+            margin: 5px 0px;
+            margin-top: 10px;
+        }
+
+        .psan {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            
+            span {
+                color: #DB4444;
+                font-size: 16px;
+                font-weight: 300;
+            }
+
+            p {
+                color: gray;
+                font-size: 16px;
+                font-weight: 300;
+                text-decoration: line-through;
+                margin-bottom: 10px;
+            }
+           
+        }
+
+        .ip {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+
+            p {
+                color: gray;
+                margin-bottom: 10px;
+            }
+        }
+
+        .today-3-1-grey {
+            width: 270px;
+            height: 250px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            background: var(--card-color);
+
+            img {
+                object-fit: contain;
+                margin-left: 40px;
+                margin-top: 30px;
+                width: 190px;
+                height: 160px;
+                transition: 0.3s;
+
+                &:hover {
+                    transform: translateY(-5%);
+                }
+            }
+
+            span {
+                position: absolute;
+                margin-top: -170px;
+                margin-left: 10px;
+                width: 55px;
+                height: 26px;
+                background: #DB4444;
+                color: #fff;
+                padding: 5px;
+                font-size: 12px;
+                text-align: center;
+                border-radius: 4px;
+            }
+
+            h4 {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                position: absolute;
+                margin-top: -170px;
+                margin-left: 230px;
+            }
+
+                h3 {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                position: absolute;
+                margin-top: -125px;
+                margin-left: 230px;
+            }
+        }
+    }
+}
+
+.today-3-1-btn {
+    width: 270px;
+    height: 41px;
+    background: #000;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 400;
+    padding: 5px 20px;
+    border: none;
+    transition: 0.6s;
+
+    &:hover {
+        opacity: 60%;
+    }
+}
+
+.btn {
+    width: 234px;
+    height: 56px;
+    margin: 0 auto;
+
+
+    .btn-button {
+    align-items: center;
+    width: 234px;
+    height: 56px;
+    background: #DB4444;
+    color: #fff;
+    padding: 16px 48px;
+    border-radius: 4px;
+    border: none;
+    font-size: 16px;
+    font-weight: 300;
+    transition: 0.60s;
+
+    &:hover {
+        opacity: 70%;
+    }
+}
+}
+
+
+@media (max-width: 992px) {
+    .today {
+        width: 90%;
+        height: auto;
+    }
+
+    .today-2 {
+        p {
+            margin-right: 0;
+            font-size: 26px;
+        }
+    }
+
+    .today-3 {
+        width: 100%;
+        height: auto;
+        justify-content: center;
+        gap: 50px;
+
+        .today-3-1 {
+            width: 45%;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .today {
+        width: 95%;
+        margin-top: 50px;
+    }
+
+    .today-2 {
+        flex-wrap: wrap;
+        gap: 15px;
+
+        h3 {
+            font-size: 25px;
+        }
+        p {
+            font-size: 22px;
+        }
+    }
+
+    .today-3 {
+        gap: 15px;
+
+        .today-3-1 {
+            width: 47%;
+            height: auto;
+
+            .today-3-1-grey {
+                width: 100%;
+                height: 180px;
+                position: relative;
+
+                img {
+                    max-width: 45%;
+                    margin: 10px auto;
+                }
+                h4,
+                h3 {
+                    margin-left: 0;
+                    right: 5px;
+                }
+            }
+        }
+    }
+
+    .today-3-1-btn {
+        width: 100%;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 41px;
+        cursor: pointer;
+        
+    }
+
+    .btn {
+        max-width: 100%;
+        margin-bottom: 60px;
+    }
+
+
+}
+
+@media (max-width: 480px) {
+    .today-2 {
+        h3 {
+            font-size: 22px;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        div button {
+            width: 35px;
+            height: 35px;
+        }
+    }
+
+    .today-3 {
+        gap: 10px;
+
+        .today-3-1 {
+            width: 48px;
+        }
+    }
+}

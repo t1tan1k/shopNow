@@ -1,0 +1,287 @@
+.contact {
+    width: 1170px;
+    height: 580px;
+    margin: 100px auto;
+
+    .contact-span {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 100px;
+
+        span {
+            opacity: 50%;
+            font-size: 17px;
+            font-weight: 500;
+            transition: 0.60s;
+
+            &:hover {
+                color: #000;
+                opacity: 100%;
+            }
+        }
+
+        p {
+            color: var(--text-color);
+            font-size: 17px;
+            font-weight: 500;
+        }
+    }
+
+    .contact-1 {
+        width: 1170px;
+        height: 460px;
+        display: flex;
+        justify-content: space-between;
+
+        .contact-left {
+            width: 340px;
+            height: 460px;
+            padding: 40px 35px;
+            border-radius: 4px;
+            box-shadow: 2px 2px 10px var(--border-color);
+            border: 1px solid var(--border-color);
+
+            p {
+                    font-size: 15px;
+                    font-weight: 500;
+                    margin-bottom: 16px;
+            }
+
+            span {
+                font-size: 14px;
+                font-weight: 500;
+            }
+
+            h6 {
+                width: 100%;
+                height: 5px;
+                box-shadow: 2px 2px 10px var(--card-color);
+                border: 1px solid var(--card-color);
+                margin: 32px 0;
+            }
+
+            .left-1 {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 24px;
+
+                i {
+                    font-size: 20px;
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    background: #db4444;
+                    color: #fff;
+                    padding: 10px 10px;
+                }
+
+                h3 {
+                    font-size: 20px;
+                    font-weight: 500;
+                }
+            }
+        }
+
+        .contact-right {
+            width: 800px;
+            height: 460px;
+            border-radius: 4px;
+            box-shadow: 2px 2px 10px var(--border-color);
+            border: 1px solid var(--border-color);
+            padding: 40px 30px;
+
+            .right-1 {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 32px;
+
+                input {
+                    width: 235px;
+                    height: 50px;
+                    padding: 10px 15px;
+                    font-size: 17px;
+                    background: var(--card-color);
+                    color: var(--text-color);
+                    border: none;
+                    border-radius: 4px;
+                }
+            }
+
+            .right-2 {
+                margin-bottom: 32px;
+
+
+                 textarea {
+                    width: 100%;
+                    height: 207px;
+                    padding: 20px 20px;
+                    font-size: 17px;
+                    font-weight: 500;
+                    background: var(--card-color);
+                    color: var(--text-color);
+                    border: none;
+                    border-radius: 4px;
+                  
+                    
+                }
+            }
+
+            .right-3 {
+                display: flex;
+                justify-content: flex-end;
+
+
+                button {
+                width: 215px;
+                height: 56px;
+                border-radius: 4px;
+                background: #db4444;
+                border: none;
+                font-size: 17px;
+                font-weight: 400;
+                padding: 20px;
+                color: #fff;
+                
+            }
+            }
+        }
+    }
+}
+
+
+@media (max-width: 992px) {
+    .contact {
+        width: 95%;
+        height: auto;
+        margin: 60px auto;
+
+        .contact-span {
+            margin-bottom: 50px;
+        }
+
+        .contact-1 {
+            width: 100%;
+            height: auto;
+            gap: 20px;
+
+            .contact-left {
+                width: 32%;
+                height: auto;
+                padding: 25px 15px;
+                box-sizing: border-box;
+            }
+
+            .contact-right {
+                width: 68%;
+                height: auto;
+                padding: 25px 20px;
+                box-sizing: border-box;
+
+                .right-1 {
+                    gap: 10px;
+
+                    input {
+                        width: 33%;
+                        min-width: 0;
+                        font-size: 14px;
+                    }
+                }
+
+                .right-2 {
+                    textarea {
+                        box-sizing: border-box;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .contact {
+        width: 92%;
+        height: auto;
+        margin: 40px auto;
+
+        .contact-span {
+            margin-bottom: 30px;
+
+            span,
+            p {
+                font-size: 13px;
+            }
+        }
+
+        .contact-1 {
+            width: 100%;
+            height: auto;
+            flex-direction: column;
+            gap: 25px;
+
+            .contact-left {
+                width: 100%;
+                height: auto;
+                padding: 25px 20px;
+                box-sizing: border-box;
+
+                .left-1 {
+                    h3 {
+                        font-size: 18px;
+                    }
+                }
+            }
+
+            .contact-right {
+                width: 100%;
+                height: auto;
+                padding: 20px 15px;
+                box-sizing: border-box;
+
+                .right-1 {
+                    flex-direction: column;
+                    gap: 15px;
+
+                    input {
+                        width: 100%;
+                        height: 45px;
+                        box-sizing: border-box;
+                        font-size: 14px;
+                    }
+                }
+
+                .right-2 {
+                    textarea {
+                        width: 100%;
+                        height: 160px;
+                        box-sizing: border-box;
+                        font-size: 14px;
+                    }
+                }
+
+                .right-3 {
+                    button {
+                        width: 100%;
+                        height: 48px;
+                        padding: 10px;
+                        font-size: 14px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+@media (max-width: 380px) {
+    .contact {
+        .contact-left {
+            padding: 20px 12px;
+        }
+
+        .contact-right {
+            padding: 15px 10px;
+        }
+    }
+}
