@@ -1,14 +1,13 @@
-import React from 'react'
-import RegisHeader from '../ShopHeader/RegisHeader'
+import Header from "../components/Header"
 import { Outlet } from 'react-router-dom'
-import ShopFooter from '../ShopHeader/ShopFooter'
+import Footer from '../components/Footer'
 
 function RegisterLoyouts() {
   return (
     <div>
-      <RegisHeader/>
+      <Header/>
       <Outlet/>
-      <ShopFooter/>
+      <Footer/>
     </div>
   )
 }

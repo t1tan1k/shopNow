@@ -1,60 +1,43 @@
+import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 import "./Arrival.scss"
-import ps5 from "../assets/images/ps5-slim-goedkope-playstation_large 1.png"
-import kuz from "../assets/images/attractive-woman-wearing-hat-posing-black-background 1.png"
-import frama from "../assets/images/Frame 707.png"
-import guch from "../assets/images/Frame 706.png"
+
+const cards = [
+  { category: "electronics", title: "Electronics", text: "Техника жана гаджеттер" },
+  { category: "women's clothing", title: "Women’s Collections", text: "Аялдар кийими" },
+  { category: "men's clothing", title: "Men’s Collections", text: "Эркектер кийими" },
+  { category: "jewelery", title: "Jewelery", text: "Зергер буюмдары" },
+]
 
 function Arrival() {
-  return (
-    <div className="arrival">
-     <div className="month-1">
-        <button></button>
-        <p>Featured</p>
-      </div>
-      <div className="month-2">
-        <h3>New Arrival</h3>
-      </div>
+  const [products, setProducts] = useState([])
 
-      <div className="arrival-div">
-        <div className="arrival-1">
-            <img src={ps5} alt="ps5" />
-            <div>
-            <h5>PlayStation 5</h5>
-            <p>Black and White version of the PS5  <br /> coming out on sale.</p>
-            <a href="#">Shop Now</a>
-            </div>
-        </div>
-        <div className="arrival-2">
-            <div className="arrival-2-1">
-                <img src={kuz} alt="" />
-                <div>
-                <h5>Women’s Collections</h5>
-                <p>Featured woman collections that <br />
-                 give you another vibe.</p>
-                 <a href="#">Shop Now</a>
-                </div>
-            </div>
-            <div className="arrival-2-2">
-                <div className="arrival-2-2-1">
-                    <img src={frama} alt="" />
-                    <div>
-                    <h5>Speakers</h5>
-                    <p>Amazon wireless speakers</p>
-                    <a href="#">Shop Now</a>
-                    </div>
-                </div>
-                <div className="arrival-2-2-1">
-                    <img src={guch} alt="" />
-                    <div>
-                    <h5>Perfume</h5>
-                    <p>GUCCI INTENSE OUD EDP</p>
-                    <a href="#">Shop Now</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+  useEffect(() => {
+    fetch("https://fakestoreapi.com/products")
+      .then((res) => res.json())
+      .then(setProducts)
+      .catch(() => setProducts([]))
+  }, [])
+
+  return (
+    <section className="fresh">
+      <h3>New Arrival</h3>
+      <div className="fresh-grid">
+        {cards.map((card) => {
+          const product = products.find((p) => p.category === card.category)
+          return (
+            <Link to={product ? `/product/${product.id}` : "/shop"} className="fresh-card" key={card.category}>
+              <div>
+                <h4>{card.title}</h4>
+                <p>{card.text}</p>
+                <span>Shop Now</span>
+              </div>
+              {product && <img src={product.image} alt={product.title} />}
+            </Link>
+          )
+        })}
       </div>
-    </div>
+    </section>
   )
 }
 

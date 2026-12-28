@@ -1,38 +1,37 @@
+import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
+import speaker from "../assets/images/Frame 694.png"
 import "./Music.scss"
-import kalk from "../assets/images/Frame 694.png"
-import koloko from "../assets/images/Ellipse 23.png"
 
 function Music() {
+  const [seconds, setSeconds] = useState(5 * 86400 + 23 * 3600 + 59 * 60 + 35)
+
+  useEffect(() => {
+    const timer = setInterval(() => setSeconds((s) => Math.max(0, s - 1)), 1000)
+    return () => clearInterval(timer)
+  }, [])
+
+  const time = [
+    ["Days", Math.floor(seconds / 86400)],
+    ["Hours", Math.floor(seconds / 3600) % 24],
+    ["Minutes", Math.floor(seconds / 60) % 60],
+    ["Seconds", seconds % 60],
+  ]
+
   return (
-    <div className="music">
-      <div className="music-left">
-        <h5>Categories</h5>
-        <h1>Enhance Your <br /> Music Experience</h1>
-        <div className="music-1">
-            <div>
-                <span>23</span>
-                <p>Hours</p>
-            </div>
-            <div>
-                <span>05</span>
-                <p>Days</p>
-            </div>
-            <div>
-                <span>59</span>
-                <p>Minutes</p>
-            </div>
-            <div>
-                <span>35</span>
-                <p>Seconds</p>
-            </div>
-        </div>
-        <button>Buy Now!</button>
+    <section className="sound">
+      <img src={speaker} alt="Колонка" />
+      <h2>Enhance Your Music Experience</h2>
+      <div className="sound-time">
+        {time.map(([label, value]) => (
+          <div key={label}>
+            <b>{String(value).padStart(2, "0")}</b>
+            <span>{label}</span>
+          </div>
+        ))}
       </div>
-      <div className="music-right">
-        <img src={koloko} alt="" className="koloko"/>
-        <img src={kalk} alt="" className="kalk"/>
-      </div>
-    </div>
+      <Link to="/shop" className="sound-btn">Buy Now!</Link>
+    </section>
   )
 }
 

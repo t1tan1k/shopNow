@@ -1,207 +1,42 @@
-.music {
-    width: 1170px;
-    height: 500px;
-    background: #000000;
-    margin: 0 auto;
-    color: #fff;
+#root .sound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: min(1170px, 92%);
+  margin: 0 auto 64px;
+  padding: 40px 20px;
+  border-radius: 32px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 25%, #7b5a8f, #2b2540 70%);
+
+  img { width: min(520px, 100%); max-height: 300px; object-fit: contain; }
+  h2 { margin: 0; color: #fff; font-size: clamp(28px, 4vw, 46px); }
+  .sound-time {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    align-items: center;
-}
+    gap: 14px;
 
-.music-left {
-    width: 443px;
-    height: 346px;
-    margin-left: 50px;
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-
-    h5 {
-        font-size: 16px;
-        font-weight: 400;
-        color: #00FF66;
+    div {
+      display: flex;
+      flex-direction: column;
+      width: 84px;
+      padding: 12px 0;
+      border-radius: 20px;
+      background: #fbf6fa;
+      color: #4a1f38;
     }
-    h1 {
-        font-size: 48px;
-        font-weight: 600px;
-    }
-
-    button {
-        width: 171px;
-        height: 56px;
-        border-radius: 4px;
-        border: none;
-        background: #00FF66;
-        color: #fff;
-        font-size: 16px;
-        font-weight: 400;
-    }
-
-    .music-1 {
-        display: flex;
-        gap: 20px;
-
-        div {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            width: 70px;
-            height: 70px;
-            background: #fff;
-            border-radius: 50px;
-            color: #000;
-            text-align: center;
-
-            span {
-            font-size: 16px;
-            font-weight: 600;
-            color: #000;
-            }
-
-            p {
-            font-size: 14px;
-            font-weight: 600;
-            color: #000;
-            }
-        }
-    }
-}
-
-.music-right {
-    position: relative;
-    width: 644px;
-    height: 500px;
-
-    .koloko {
-        margin: 0px auto;
-        margin-right: 50px;
-        z-index: 3;
-        object-fit: cover;
-        width: 644px;
-        height: 500px;
-    }
-
-    .kalk {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: auto;
-    transform: 0.6s;
-}
-}
-
-
-@media (max-width: 992px) {
-    .music {
-        width: 95%;
-        height: auto;
-        min-height: 400px;
-        padding: 30px 20px;
-        box-sizing: border-box;
-        gap: 15px;
-    }
-
-    .music-left {
-        width: 45%;
-        height: auto;
-        margin-left: 0;
-        gap: 20px;
-
-        h1 {
-            font-size: 32px;
-        }
-
-        .music-1 {
-            gap: 10px;
-
-            div {
-                width: 55px;
-                height: 55px;
-
-                span {
-                    font-size: 13px;
-                }
-
-                p {
-                    font-size: 11px;
-                }
-            }
-        }
-    }
-
-    .music-right {
-        width: 55%;
-        height: auto;
-
-        .koloko {
-            width: 100%;
-            height: auto;
-        }
-
-        .kalk {
-            width: 100%;
-            height: auto;
-            margin: 0;
-            top: 0;
-            left: 0;
-        }
-    }
-}
-
-@media (max-width: 600px) {
-    .music {
-        flex-direction: column;
-        padding: 30px 15px;
-        gap: 25px;
-    }
-
-    .music-left {
-        width: 100%;
-        align-items: center;
-        text-align: center;
-        gap: 20px;
-
-        h5 {
-            font-size: 14px;
-        }
-
-        h1 {
-            font-size: 28px;
-        }
-
-        button {
-            width: 140px;
-            height: 45px;
-            font-size: 14px;
-        }
-
-        .music-1 {
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-
-            div {
-                width: 55px;
-                height: 55px;
-            }
-        }
-    }
-
-    .music-right {
-        width: 100%;
-        height: auto;
-
-        .koloko {
-            width: 100%;
-            height: auto;
-        }
-
-        .kalk {
-            width: 100%;
-            height: auto;
-        }
-    }
+    b { font-size: 26px; font-variant-numeric: tabular-nums; }
+    span { font-size: 12px; }
+  }
+  .sound-btn {
+    padding: 14px 40px;
+    border-radius: 999px;
+    background: #f7b8cf;
+    color: #4a1f38;
+    font-weight: 800;
+    box-shadow: 0 5px 0 #c9718f;
+    &:active { transform: translateY(5px); box-shadow: none; }
+  }
 }

@@ -1,202 +1,67 @@
+import { useContext, useEffect, useState } from "react"
+import { Link } from "react-router-dom"
+import { CartContext } from "../context/CartContext"
+import { WishlistContext } from "../context/WishlistContext"
 import "./OurProducts.scss"
-import chav from "../assets/images/Frame 612-2.png"
-import saba from "../assets/images/Frame 604.png"
-import nout from "../assets/images/Frame 604-2.png"
-import fotop from "../assets/images/Frame 604-3.png"
-import mashina from "../assets/images/Frame 608.png"
-import bytsy from "../assets/images/Copa_Sense 1.png"
-import sony from "../assets/images/Frame 608-2.png"
-import sviter from "../assets/images/Frame 608-3.png"
 
 function OurProducts() {
+  const [products, setProducts] = useState([])
+  const [status, setStatus] = useState("Loading...")
+  const { setCart } = useContext(CartContext)
+  const { wishlist, setWishlist } = useContext(WishlistContext)
+
+  useEffect(() => {
+    fetch("https://fakestoreapi.com/products")
+      .then((res) => {
+        if (!res.ok) throw new Error()
+        return res.json()
+      })
+      .then((data) => {
+        setProducts(data.slice(4, 12))
+        setStatus("")
+      })
+      .catch(() => setStatus("Товарлар жүктөлбөй калды"))
+  }, [])
+
+  function addToCart(product) {
+    setCart((prev) =>
+      prev.some((i) => i.id === product.id)
+        ? prev.map((i) => i.id === product.id ? { ...i, quantity: i.quantity + 1 } : i)
+        : [...prev, { ...product, quantity: 1 }]
+    )
+  }
+
+  function toggleWishlist(product) {
+    setWishlist((prev) =>
+      prev.some((i) => i.id === product.id)
+        ? prev.filter((i) => i.id !== product.id)
+        : [...prev, product]
+    )
+  }
+
   return (
-    <div className="ourProducts">
-    <div className="categories-1">
-        <button></button>
-        <p>Our Products</p>
+    <section className="explore">
+      <h3>Explore Our Products</h3>
+      {status && <p>{status}</p>}
+
+      <div className="explore-grid">
+        {products.map((p) => (
+          <div className="explore-card" key={p.id}>
+            <div className="explore-img">
+              <Link to={`/product/${p.id}`}><img src={p.image} alt={p.title} /></Link>
+              <button onClick={() => toggleWishlist(p)} aria-label="Тандалмалар">
+                <i className={wishlist.some((i) => i.id === p.id) ? "bi bi-heart-fill" : "bi bi-heart"}></i>
+              </button>
+            </div>
+            <p className="explore-title">{p.title}</p>
+            <p><b>${p.price}</b> ★ {p.rating.rate} ({p.rating.count})</p>
+            <button className="explore-add" onClick={() => addToCart(p)}>Add To Cart</button>
+          </div>
+        ))}
       </div>
 
-      <div className="categories-2">
-        <h3>Explore Our Products</h3>
-        <div>
-          <button><i className="bi bi-arrow-left"></i></button>
-          <button><i className="bi bi-arrow-right"></i></button>
-        </div>
-      </div>
-
-                  <div className="ourProducts-3">
-                    <div className="ourProducts-3-1">
-                      <div className="ourProducts-3-1-grey">
-                      <img src={saba} alt="game" />
-                      <h4><i className="bi bi-heart"></i></h4>
-                      <h3><i className="bi bi-eye"></i></h3>
-                      </div>
-                      <p>Breed Dry Dog Food</p>
-                      <div className="ip">
-                      <span>$100</span>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <p>(35)</p>
-                      </div>
-            
-                    </div>
-            
-                      <div className="ourProducts-3-1">
-                      <div className="ourProducts-3-1-grey">
-                      <img src={fotop} alt="game" />
-                      <h4><i className="bi bi-heart"></i></h4>
-                      <h3><i className="bi bi-eye"></i></h3>
-                      <button className="today-3-1-btn">Add To Cart</button>
-                      </div>
-                      <p>CANON EOS DSLR Camera</p>
-                      <div className="ip">
-                        <span>$360</span>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <p>(95)</p>
-                      </div>
-                    </div>
-            
-                      <div className="ourProducts-3-1">
-                      <div className="ourProducts-3-1-grey">
-                      <img src={nout} alt="game" />
-                      <h4><i className="bi bi-heart"></i></h4>
-                      <h3><i className="bi bi-eye"></i></h3>
-                      </div>
-                      <p>ASUS FHD Gaming Laptop</p>
-                      <div className="ip">
-                      <span>$700</span>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <p>(325)</p>
-                      </div>
-                    </div>
-            
-                      <div className="ourProducts-3-1">
-                      <div className="ourProducts-3-1-grey">
-                      <img src={chav} alt="game" />
-                      <h4><i className="bi bi-heart"></i></h4>
-                      <h3><i className="bi bi-eye"></i></h3>
-                      </div>
-                      <p>Small BookSelf</p>
-                      <div className="ip">
-                        <span>$360</span>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <p>(65)</p>
-                      </div>
-                    </div>
-                  </div>
-
-
-                    <div className="ourProducts-3">
-                    <div className="ourProducts-3-1">
-                      <div className="ourProducts-3-1-grey">
-                      <img src={mashina} alt="game" />
-                      <span>-40%</span>
-                      <h4><i className="bi bi-heart"></i></h4>
-                      <h3><i className="bi bi-eye"></i></h3>
-                      </div>
-                      <p>Breed Dry Dog Food</p>
-                      <div className="ip">
-                      <span>$100</span>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <p>(35)</p>
-                      </div>
-                     <div className="spap">
-                        <p></p>
-                        <span></span>
-                      </div>
-                    </div>
-            
-                      <div className="ourProducts-3-1">
-                      <div className="ourProducts-3-1-grey">
-                      <img src={bytsy} alt="game" />
-                      <h4><i className="bi bi-heart"></i></h4>
-                      <h3><i className="bi bi-eye"></i></h3>
-                      </div>
-                      <p>CANON EOS DSLR Camera</p>
-                      <div className="ip">
-                        <span>$360</span>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <p>(95)</p>
-                      </div>
-                         <div className="spap">
-                        <p></p>
-                        <span></span>
-                      </div>
-                    </div>
-            
-                      <div className="ourProducts-3-1">
-                      <div className="ourProducts-3-1-grey">
-                      <img src={sony} alt="game" />
-                      <span>-40%</span>
-                      <h4><i className="bi bi-heart"></i></h4>
-                      <h3><i className="bi bi-eye"></i></h3>
-                      </div>
-                      <p>ASUS FHD Gaming Laptop</p>
-                      <div className="ip">
-                      <span>$700</span>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <p>(325)</p>
-                      </div>
-                    <div className="spap">
-                        <p></p>
-                        <span></span>
-                      </div>
-                    </div>
-            
-                      <div className="ourProducts-3-1">
-                      <div className="ourProducts-3-1-grey">
-                      <img src={sviter} alt="game" />
-                      <h4><i className="bi bi-heart"></i></h4>
-                      <h3><i className="bi bi-eye"></i></h3>
-                      </div>
-                      <p>Small BookSelf</p>
-                      <div className="ip">
-                        <span>$360</span>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <i className="bi bi-star"></i>
-                      <p>(65)</p>
-                      </div>
-                      <div className="spap">
-                        <p></p>
-                        <span></span>
-                      </div>
-                    </div>
-                  </div>
-
-        <div className="btn">
-        <button className="btn-button">View All Products</button>
-      </div>
-    </div>
+      <Link to="/shop" className="explore-all">View All Products</Link>
+    </section>
   )
 }
 

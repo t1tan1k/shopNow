@@ -40,7 +40,7 @@ function Today() {
 
         if (exentinds) {
             return prevCart.map((item) => 
-            item.id === products.id
+            item.id === product.id
             ? { ...item, quantity: item.quantity + 1}
             : item
             )
@@ -98,7 +98,7 @@ function Today() {
           </div>
           <p>{p.title}</p>
           <div className="psan">
-            <span>{p.price}</span>
+            <span>${p.price}</span>
             <p>$160</p>
           </div>
           <div className="ip">

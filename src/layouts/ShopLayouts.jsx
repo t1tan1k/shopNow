@@ -1,15 +1,15 @@
 import { Outlet } from "react-router-dom"
-import ShopFooter from "../ShopHeader/ShopFooter"
-import ShopHeader from "../ShopHeader/ShopHeader"
+import Footer from '../components/Footer'
+import Header from "../components/Header"
 
 function ShopLayouts() {
   return (
         <div className="shop-layout">
-        <ShopHeader />
+        <Header />
         <main className="shop-content">
           <Outlet />
         </main>
-        <ShopFooter/>
+        <Footer/>
       </div>
   )
 }

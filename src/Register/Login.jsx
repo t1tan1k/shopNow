@@ -1,80 +1,35 @@
 import { useContext, useState } from "react"
-import shoptel from "../assets/images/dl.beatsnoop 1.png"
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { AuthContext } from "../context/AuthContext"
+import "../ui.scss"
 
 function Login() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-
-  const { user, setUser } = useContext(AuthContext)
-
+  const { setUser } = useContext(AuthContext)
+  const [error, setError] = useState("")
   const navigate = useNavigate()
 
-  function handleLogin(){
-    if (!email || !password) {
-      alert('Бардык талааларды толтур')
-      return
-    }
-
-    if (!email.includes('@')) {
-      alert('Email туура эмес')
-      return
-    }
-
-    if (password.length < 8) {
-      alert('Password кеминде 8 символ болушу керек!')
-      return
-    }
-
-    const users = JSON.parse(localStorage.getItem('users'))
-
-    const foundUser = users.find((item) => 
-      item.email === email && item.password === password
-    )
-
-    if (foundUser) {
-      setUser(foundUser)
-      localStorage.setItem('currentUser', JSON.stringify(foundUser))
-
-      alert('Ийгиликтүү кирдиң!')
-      navigate("/")
-    } else {
-      alert('Email же Password туура эмес')
-    }
-
-    setEmail('')
-    setPassword('')
-
+  function submit(e) {
+    e.preventDefault()
+    const { email, password } = Object.fromEntries(new FormData(e.target))
+    const users = JSON.parse(localStorage.getItem("users")) || []
+    const found = users.find((u) => u.email === email && u.password === password)
+    if (!found) return setError("Email же пароль туура эмес")
+    setUser(found)
+    localStorage.setItem("currentUser", JSON.stringify(found))
+    navigate("/")
   }
+
   return (
-        <div className="signup">
-          <div className="signup-1">
-            <img src={shoptel} alt="" />
-          </div>
-          <div className="signup-2">
-            <h3>Log in to Exclusive</h3>
-            <h6>Enter your details below</h6>
-            <input 
-            type="email" 
-            placeholder="Email or Phone Number"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            />
-
-            <input 
-            type="password" 
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            />
-
-            <div className="signup-2-1">
-            <button onClick={handleLogin}>Log In</button>
-            <span>Forget Password?</span>
-            </div>
-          </div>
-        </div>
+    <div className="ui ui-auth">
+      <form className="ui-box" onSubmit={submit}>
+        <h2>Log in</h2>
+        <input name="email" type="email" placeholder="Email" required />
+        <input name="password" type="password" placeholder="Password" required />
+        {error && <p>{error}</p>}
+        <button className="ui-btn">Log In</button>
+        <Link to="/signup" className="ui-link">Create an account</Link>
+      </form>
+    </div>
   )
 }
 

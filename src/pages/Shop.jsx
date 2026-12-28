@@ -1,88 +1,36 @@
 import { useContext, useEffect, useState } from "react"
 import { SearchContext } from "../product/SearchContext"
-import "./Shop.scss"
-import { CartContext } from "../context/CartContext"
-import { WishlistContext } from "../context/WishlistContext"
+import ProductCard from "../components/ProductCard"
+import "../ui.scss"
 
 function Shop() {
   const [products, setProducts] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-
+  const [status, setStatus] = useState("Loading...")
+  const [category, setCategory] = useState("all")
   const { search } = useContext(SearchContext)
-  const { setCart } = useContext(CartContext)
-  const { wishlist, setWishlist } = useContext(WishlistContext)
 
   useEffect(() => {
-    async function getProducts() {
-      try {
-        const res = await fetch("https://fakestoreapi.com/products")
-
-        if (!res.ok) throw new Error("Products not found")
-
-        const data = await res.json()
-        setProducts(data)
-      } catch (err) {
-        setError(err.message)
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    getProducts()
+    fetch("https://fakestoreapi.com/products")
+      .then((res) => res.json())
+      .then((data) => { setProducts(data); setStatus("") })
+      .catch(() => setStatus("Товарлар жүктөлбөй калды"))
   }, [])
 
-  function AddToCart(product) {
-    setCart((prevCart) => {
-        const exentinds = prevCart.find((item) => item.id === product.id)
-
-        if (exentinds) {
-            return prevCart.map((item) => 
-            item.id === product.id
-            ? { ...item, quantity: item.quantity + 1}
-            : item
-            )
-        }
-
-        return [ ...prevCart, { ...product, quantity: 1}]
-    })
-  }
-
-  function AddToWishlist(product) {
-    setWishlist((prevWishlist) => {
-        const result = prevWishlist.find((item) => item.id === product.id)
-
-        if (result) {
-            return prevWishlist
-        }
-        return [ ...prevWishlist, product]
-    }) 
-  }
-
-  const filterProducts = products.filter((p) =>
-    p.title.toLowerCase().includes(search.toLowerCase())
-  )
-
-  if (loading) return <p>Loading...</p>
-  if (error) return <p>{error}</p>
+  const categories = ["all", ...new Set(products.map((p) => p.category))]
+  const shown = products.filter((p) =>
+    (category === "all" || p.category === category) &&
+    p.title.toLowerCase().includes(search.toLowerCase()))
 
   return (
-    <div className="shop">
+    <div className="ui">
       <h2>All Products</h2>
-
-      <div className="shop-products">
-        {filterProducts.map((p) => (
-          <div className="shop-card" key={p.id}>
-            <div>
-            <img src={p.image} alt={p.title} />
-            <button onClick={() => AddToWishlist(p)}><i className="bi bi-heart"></i></button>
-            </div>
-            <button className="today-3-1-btn" onClick={() => AddToCart(p)}>Add To Cart</button>
-            <h3>{p.title}</h3>
-            <p>${p.price}</p>
-          </div>
+      <p>
+        {categories.map((c) => (
+          <button key={c} className={c === category ? "ui-btn" : "ui-link"} onClick={() => setCategory(c)}>{c}</button>
         ))}
-      </div>
+      </p>
+      {status && <p>{status}</p>}
+      <div className="ui-grid">{shown.map((p) => <ProductCard key={p.id} product={p} />)}</div>
     </div>
   )
 }

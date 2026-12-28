@@ -1,113 +1,41 @@
-import "./Cart.scss"
-import { Link } from "react-router-dom"
 import { useContext } from "react"
+import { Link } from "react-router-dom"
 import { CartContext } from "../context/CartContext"
+import "../ui.scss"
 
 function Cart() {
-    const { cart, setCart} = useContext(CartContext)
+  const { cart, setCart } = useContext(CartContext)
+  const total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0)
+  const change = (id, step) =>
+    setCart((prev) => prev.map((i) => i.id === id ? { ...i, quantity: Math.max(1, i.quantity + step) } : i))
+  const remove = (id) => setCart((prev) => prev.filter((i) => i.id !== id))
 
-    function ChangeQuantity(id, quantity) {
-        setCart((prevCart) => prevCart.map((item) => item.id === id ? { ...item, quantity: Math.max(1, Number(quantity))} : item))
-    }
-
-    function RemoveProduct(id) {
-        setCart((prevCart) => prevCart.filter((item) => item.id !== id))
-    }
-
-    const subtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0)
+  if (cart.length === 0) {
+    return <div className="ui"><h2>Себет бош</h2><Link to="/shop" className="ui-btn">Дүкөнгө өтүү</Link></div>
+  }
 
   return (
-        <div className="cart">
-      <div>
-        <Link to="/"><span className="span-active-1">Home</span></Link>
-        <span>/</span>
-        <span className="span-active">Cart</span>
-      </div>
-
-      <div className="cart-1">
+    <div className="ui">
+      <h2>Cart</h2>
+      <div className="ui-cart">
         <div>
-          <h3>Product</h3>
-          <h3>Price</h3>
-          <h3>Quantity</h3>
-          <h3>Subtotal</h3>
-        </div>
-      </div>
-
-      {cart.length === 0 ? (
-        <p>Your cart is empty</p>
-      ) : (
-        cart.map((item) => (
-          <div className="cart-2" key={item.id}>
-            <div className="cart-div">
-              <div>
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  width="40px"
-                  height="40px"
-                />
-                <h3>{item.title}</h3>
+          {cart.map((i) => (
+            <div className="ui-row" key={i.id}>
+              <img src={i.image} alt={i.title} />
+              <div><p>{i.title}</p><b>${(i.price * i.quantity).toFixed(2)}</b></div>
+              <div className="ui-qty">
+                <button onClick={() => change(i.id, -1)}>-</button>
+                <span>{i.quantity}</span>
+                <button onClick={() => change(i.id, 1)}>+</button>
               </div>
-
-              <h3>${item.price}</h3>
-
-              <input
-                type="number"
-                min="1"
-                value={item.quantity}
-                onChange={(e) =>
-                  ChangeQuantity(item.id, e.target.value)
-                }
-              />
-
-              <h4>
-                ${(item.price * item.quantity).toFixed(2)}
-              </h4>
-
-              <button onClick={() => RemoveProduct(item.id)}>
-                <i class="bi bi-trash3"></i>
-              </button>
+              <button className="ui-link" onClick={() => remove(i.id)} aria-label="Өчүрүү"><i className="bi bi-trash3"></i></button>
             </div>
-          </div>
-        ))
-      )}
-
-      <div className="cart-3">
-        <Link to="/shop">
-          <button>Return To Shop</button>
-        </Link>
-        <button>Update Cart</button>
-      </div>
-
-      <div className="cart-4">
-        <div className="cart-4-1">
-          <input type="text" placeholder="Coupon Code" />
-          <button>Apply Coupon</button>
+          ))}
         </div>
-
-        <div className="cart-4-2">
-          <h3>Cart Total</h3>
-
-          <div>
-            <p>Subtotal:</p>
-            <span>${subtotal.toFixed(2)}</span>
-          </div>
-
-          <div className="cart-4-2-2">
-            <p>Shipping:</p>
-            <span>Free</span>
-          </div>
-
-          <div className="cart-4-2-1">
-            <p>Total:</p>
-            <span>${subtotal.toFixed(2)}</span>
-          </div>
-
-          <Link to="/checkout">
-            <button disabled={cart.length === 0}>
-              Proceed to checkout
-            </button>
-          </Link>
+        <div className="ui-box">
+          <h3>Total: ${total.toFixed(2)}</h3>
+          <p>Shipping: Free</p>
+          <Link to="/checkout" className="ui-btn">Checkout</Link>
         </div>
       </div>
     </div>

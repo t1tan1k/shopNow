@@ -1,49 +1,28 @@
+import { Link } from "react-router-dom"
 import "./Categories.scss"
+
+const categories = [
+  ["Phones", "phone"],
+  ["Computers", "pc-display-horizontal"],
+  ["SmartWatch", "smartwatch"],
+  ["Camera", "camera"],
+  ["HeadPhones", "headphones"],
+  ["Gaming", "controller"],
+]
 
 function Categories() {
   return (
-    <div className="categories">
-      <div className="categories-1">
-        <button></button>
-        <p>Categories</p>
+    <section className="cats">
+      <h3>Browse By Category</h3>
+      <div className="cats-list">
+        {categories.map(([name, icon]) => (
+          <Link to="/shop" className="cats-item" key={name}>
+            <span><i className={`bi bi-${icon}`}></i></span>
+            {name}
+          </Link>
+        ))}
       </div>
-
-      <div className="categories-2">
-        <h3>Browse By Category</h3>
-        <div>
-          <button><i className="bi bi-arrow-left"></i></button>
-          <button><i className="bi bi-arrow-right"></i></button>
-        </div>
-      </div>
-
-      <div className="categories-3">
-        <div className="categories-3-div">
-            <i className="bi bi-phone fs-3"></i>
-            <p>Phones</p>
-        </div>
-        <div className="categories-3-div">
-            <i className="bi bi-pc-display-horizontal"></i>
-            <p>Computers</p>
-        </div>
-        <div className="categories-3-div">
-           <i className="bi bi-smartwatch"></i>
-            <p>SmartWatch</p>
-        </div>
-        <div className="categories-3-div-active">
-            <i className="bi bi-camera"></i>
-            <p>Camera</p>
-        </div>
-        <div className="categories-3-div">
-            <i className="bi bi-headphones"></i>
-            <p>HeadPhones</p>
-        </div>
-        <div className="categories-3-div">
-            <i className="bi bi-controller"></i>
-            <p>Gaming</p>
-        </div>
-      </div>
-
-    </div>
+    </section>
   )
 }
 

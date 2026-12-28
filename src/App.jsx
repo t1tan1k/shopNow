@@ -22,6 +22,7 @@ import { WishlistProvider } from "./context/WishlistContext"
 import ThemeProvider from "./context/ThemeContext"
 import AuthProvider from "./context/AuthContext"
 import ProtectedRoute from "./components/ProtectedRoute"
+import ProductCard from "./components/ProductCard"
 
 function App() {
   const [search, setSearch] = useState('')
@@ -53,8 +54,9 @@ function App() {
         <Route path="/contact" element={<Contact/>}/>
         <Route path="/about" element={<About/>}/>
         <Route path="*" element={<NotFound/>}/> 
-        <Route path="/productDetail" element={<ProductDetail/>}/>
+        <Route path="/product/:id" element={<ProductDetail/>}/>
         <Route path="/shop" element={<Shop/>}/>
+        <Route path="/productcard" element={<ProductCard/>}/>
         </Route>
 
         <Route element={<RegisterLoyouts/>}>
